@@ -1,0 +1,33 @@
+- insert:
+    - id: compaction-agentframe
+      name: '@agentframe/dsh-compaction'
+      config:
+        semantic: true
+        retainRatio: 0.2
+        physical: true
+        bytesPerToken: 7776
+        auto: true
+    - id: memory-director
+      name: '@agentframe/dsh-memory-director'
+      config:
+        provider: deepseek-official
+        model: deepseek-v4-flash
+        maxTokens: 256
+        dedupThreshold: 0.8
+        forgetThreshold: 0.1
+        storePath: ~/.dsh/memory.json
+        auto: true
+    - id: aura-scheduler
+      name: '@agentframe/dsh-aura-scheduler'
+      config:
+        minInterval: 1800
+        maxInterval: 7200
+        quietHours: [23, 8]
+        alpha: 0.4
+        beta: 0.4
+        relevance: 0.5
+        delta: 0.2
+        cooldown: 600
+        offPeakHours: [2, 7]
+        offPeakOnly: false
+        auto: true

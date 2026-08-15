@@ -1,0 +1,45 @@
+{
+  "name": "@agentframe/dsh-agentframe-suite",
+  "version": "1.0.0",
+  "description": "AgentFrame Suite — one command installs all three AgentFrame plugins: memory-director + compaction + aura-scheduler. From tool to companion.",
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "agent",
+    "memory",
+    "compaction",
+    "kv-cache",
+    "aura",
+    "suite",
+    "bundle"
+  ],
+  "license": "GPL-3.0",
+  "dependencies": {
+    "@agentframe/dsh-compaction": "0.1.0",
+    "@agentframe/dsh-memory-director": "0.1.0",
+    "@agentframe/dsh-aura-scheduler": "0.2.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.0"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "README.md",
+    "src"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build": "tsc -b tsconfig.json"
+  }
+}
