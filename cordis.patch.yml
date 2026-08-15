@@ -4,8 +4,6 @@
       config:
         semantic: true
         retainRatio: 0.2
-        physical: true
-        bytesPerToken: 7776
         auto: true
     - id: memory-director
       name: '@agentframe/dsh-memory-director'

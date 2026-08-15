@@ -1,7 +1,7 @@
 {
   "name": "@agentframe/dsh-agentframe-suite",
-  "version": "1.0.0",
-  "description": "AgentFrame Suite — one command installs all three AgentFrame plugins: memory-director + compaction + aura-scheduler. From tool to companion.",
+  "version": "1.1.0",
+  "description": "AgentFrame Suite — 三件套整合包 + WebUI 控制面板 (记忆/压缩/调度可视化)",
   "keywords": [
     "deepseek",
     "harness",
@@ -25,6 +25,7 @@
     "@deepseek-ai/cordis": ">=4.0.0"
   },
   "files": [
+    "lib",
     "cordis.patch.yml",
     "README.md",
     "src"
@@ -35,11 +36,31 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "platform": "web"
     }
   },
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "scripts": {
-    "build": "tsc -b tsconfig.json"
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit --skipLibCheck",
+    "test": "node tests/host.test.mjs && node tests/client.test.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "typescript": "^5.0.0"
   }
 }

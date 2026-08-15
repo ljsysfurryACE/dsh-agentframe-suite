@@ -49,6 +49,34 @@ dsh plugin --profile web add github:ljsysfurryACE/dsh-agentframe-suite
     delta: 0.2
 ```
 
+
+## 🖥️ WebUI 控制面板（v1.1 新增）
+
+安装后，Web 界面的会话视图会出现 **AgentFrame** tab（在 Chat/Trajectory/Context 右侧）：
+
+```
+🧠 记忆   — MemoryDirector 的记忆条目 (文本 + 重要度)
+📦 压缩   — 最近压缩运行 (保留 vs 剔除 比例条)
+💓 心跳   — Aura 价值网络实时状态 (V 值/心跳数/主动次数)
+           + 传感器触发计数 + 静默/低谷价 徽章
+```
+
+- 数据每 5 秒自动刷新
+- 中英文双语界面
+- 无额外运行时依赖（esbuild 打包，React 由 Web 平台注入）
+
+### 架构
+
+```
+Client (web tab)                 Host (Cordis 插件)
+┌──────────────────┐   RPC  ┌──────────────────────┐
+│ conversation.view │ ◄────► │ connection.rpc.handle │
+│  AgentFrame tab   │ /agentframe-suite │ /agentframe-suite │
+│  React 渲染面板    │       │ 读 ctx.memory/compaction/aura │
+└──────────────────┘        └──────────────────────┘
+```
+
+
 ## 验证
 
 ```
