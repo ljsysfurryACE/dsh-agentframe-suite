@@ -41,11 +41,11 @@ export function apply(ctx: Context): void {
 function readMemory(ctx: Context): SuiteSnapshot['memory'] {
   try {
     const mem = (ctx as any).get?.('memory') as
-      | { list?: (opts?: unknown) => Promise<unknown> | unknown; entries?: unknown[] }
+        | { list?: (opts?: unknown) => Promise<unknown> | unknown; all?: () => unknown[]; entries?: unknown[] }
       | undefined
     if (!mem) return { entries: [], total: 0 }
     // MemoryDirector exposes entries; tolerate shape differences.
-    const entries = (mem.entries ?? []) as any[]
+      const entries = (typeof mem.all === 'function' ? mem.all() : (mem.entries ?? [])) as any[]
     const view = entries.slice(-50).map((e) => ({
       text: String(e?.text ?? e?.content ?? ''),
       importance: Number(e?.importance ?? 0.5),
